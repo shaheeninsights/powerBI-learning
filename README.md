@@ -509,3 +509,148 @@ Think of a PBIX file as the Power BI equivalent of an Excel workbook.
 12. PBIX is the default Power BI file format.
 
 ---
+# Day 2: Grand Tour (Dashboard Build)
+
+## Step 1: Importing Data
+
+### Data Source Types Supported in Power BI
+
+Power BI can import data from a variety of sources:
+
+1. **Files**
+   - Excel Workbooks (`.xlsx`, `.xls`)
+   - CSV files
+   - Text files (`.txt`)
+   - JSON files
+
+2. **Databases**
+   - SQL Server
+   - Oracle
+   - MySQL
+   - PostgreSQL
+
+3. **Cloud Services**
+   - SharePoint
+   - Azure Services
+   - Salesforce
+   - Dynamics 365
+
+4. **Web Sources**
+   - Web APIs
+   - Web Pages
+   - REST Services
+
+### Example Dataset
+
+For this dashboard build, the dataset used was **`job_postings_flat.csv`**, which contains job posting data from **2024**.
+
+### Importing a CSV File into Power BI
+
+1. Open **Power BI Desktop**.
+2. Select **Home → Blank Report**.
+3. Click **Get Data → Text/CSV**.
+4. Select the `job_postings_flat.csv` file.
+5. In the **Navigator** window, review the columns and data preview.
+6. Click **Load**.
+
+### Verifying the Import
+
+After loading the dataset:
+
+- Open the **Data Pane**.
+- Confirm that a table named **`job_postings_flat`** appears.
+- This indicates that the data has been successfully imported.
+
+---
+
+## Dashboard EDA (Exploratory Data Analysis)
+
+### Verifying the Data
+
+The **Table View** is the best place to verify that data has loaded correctly.
+
+- Navigate to **Views → Table View**.
+- Review the dataset in a rows-and-columns format.
+- Check for missing values, incorrect data types, and formatting issues.
+
+### Salary Formatting
+
+To improve readability:
+
+#### Yearly Salary
+- Format as **Currency ($)**.
+- Set **Decimal Places = 0**.
+
+#### Hourly Salary
+- Format as **Currency ($)**.
+- Set **Decimal Places = 2**.
+
+### Model View
+
+The **Model View** is used to inspect relationships between tables.
+
+In this project, only **one table** is available, so there are no relationships to configure or validate.
+
+---
+
+## Rough Dashboard Tour (What to Build?)
+
+### Enabling Map Visuals
+
+Before using map-based visuals:
+
+1. Go to **File → Options and Settings → Options**.
+2. Under **Global → Security**.
+3. Enable:
+   - **Map Visuals**
+   - **Filled Map Visuals**
+4. Click **OK**.
+
+---
+
+## Creating the Dashboard Layout
+
+### Card 1: Total Job Postings
+
+1. In **Report View**, select **Card Visual** from **Build Visual**.
+2. Drag **`job_title_short`** into the card.
+3. Power BI automatically applies an aggregation.
+4. Open the field dropdown and change the aggregation to **Count**.
+
+**Result:** Approximately **478.9K job postings**.
+
+### Card 2: Average Yearly Salary
+
+1. Copy and paste the first card.
+2. Replace the field with **Salary Year Average**.
+3. Power BI initially uses **Sum**.
+4. Change the aggregation to **Average**.
+
+Recommended adjustment:
+
+- In **Table View → Column Tools**, set the salary-year column summarisation to **Average**.
+
+### Card 3: Average Hourly Salary
+
+1. Copy and paste the previous card.
+2. Replace the field with **Salary Hourly Average**.
+3. Power BI automatically applies the **Average** aggregation.
+
+For consistency:
+
+- In **Column Tools**, ensure that the salary-hourly field summarisation is also set to **Average**.
+
+---
+
+## Key Learning Points
+
+- Learned the major data source categories available in Power BI.
+- Imported a CSV dataset using **Get Data → Text/CSV**.
+- Verified successful data loading using **Data View**.
+- Applied salary formatting for better readability.
+- Explored **Model View** and understood its purpose.
+- Enabled map visuals for future geographic analysis.
+- Built the first dashboard KPI cards:
+  - Total Job Postings
+  - Average Yearly Salary
+  - Average Hourly Salary
