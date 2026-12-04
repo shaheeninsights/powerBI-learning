@@ -654,3 +654,125 @@ For consistency:
   - Total Job Postings
   - Average Yearly Salary
   - Average Hourly Salary
+
+# Day 3: Building Charts & Dashboard Formatting in Power BI
+
+## Building Charts
+
+### 1. Clustered Bar Chart
+- Added a **Clustered Bar Chart** visual.
+- Dragged **job_title_short** to both the X-axis and Y-axis.
+- Power BI automatically generated a **Count of Job Titles** on the X-axis.
+
+### 2. Map Visual
+- Added a **Map** visual.
+- Used **job_country** as the location field.
+- Added **job_title_short** to the bubble size field to represent job counts by country.
+
+### 3. Dashboard Title
+- Navigated to the **Insert** tab.
+- Added a **Text Box**.
+- Entered the dashboard title:
+
+> Data Jobs Dashboard
+
+- Applied appropriate formatting to improve visibility and presentation.
+
+---
+
+## Dashboard Cleanup & Formatting
+
+### Formatting the Page
+
+Before formatting the page, ensure **no visual is selected**.
+
+Using the **Format Page** option, explored the following settings:
+
+- Page Information
+- Canvas Settings
+- Canvas Background
+- Wallpaper
+- Filter Pane
+- Filter Cards
+
+### Page Updates
+
+- Renamed the page to **Data Jobs**.
+
+### Formatting Visuals
+
+Used the **Format Visual** pane to customise different visual elements such as:
+
+- Callouts
+- Images
+- Cards
+- Labels
+- Values
+
+### Bar Chart Formatting
+
+#### Visual Settings
+- Updated Y-Axis settings.
+- Updated X-Axis settings.
+- Turned **Gridlines Off**.
+
+#### General Settings
+Updated the chart title to:
+
+> What are Top Data Jobs?
+
+### Map Formatting
+
+Updated the map title to:
+
+> Where are Data Jobs?
+
+### Card Visual Improvements
+
+Added more descriptive labels to card visuals by:
+
+1. Selecting the card visual.
+2. Navigating to **Build Visual**.
+3. Double-clicking the value field.
+4. Renaming the field to a more meaningful label.
+
+---
+
+## Dashboard Filters
+
+### Adding Interactive Filters
+
+Added a filter using the **job_title_short** field.
+
+Selected the following job titles:
+
+- Data Analyst
+- Data Engineer
+- Data Scientist
+
+This allows all dashboard visuals to update dynamically based on the selected roles.
+
+---
+
+## Grand Tour: Power BI Service
+
+### Sharing Power BI Reports
+
+There are two primary methods for sharing Power BI reports:
+
+| Sharing Method | Pros | Cons |
+|---------------|------|------|
+| `.pbix` File | No account needed | Recipient must have Power BI Desktop installed |
+| Power BI Service | Easy report sharing and collaboration | Requires a Power BI account |
+
+---
+
+## Key Learnings
+
+- Created a Clustered Bar Chart to analyse job title distribution.
+- Built a Map visual to display job opportunities by country.
+- Added and formatted a dashboard title.
+- Learned how to format pages and visuals using the Format pane.
+- Improved readability by customising chart titles, labels, and card visuals.
+- Implemented dashboard-wide filtering using job titles.
+- Explored different methods of sharing Power BI reports through `.pbix` files and the Power BI Service.
