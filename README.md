@@ -776,3 +776,172 @@ There are two primary methods for sharing Power BI reports:
 - Improved readability by customising chart titles, labels, and card visuals.
 - Implemented dashboard-wide filtering using job titles.
 - Explored different methods of sharing Power BI reports through `.pbix` files and the Power BI Service.
+
+# Day 4 - Visualizations
+
+## Introduction
+
+Today I explored the different visualizations available in Power BI and learned how they can be used to present data effectively.
+
+The report is designed as an interactive learning guide:
+
+- The first page acts as a navigation hub.
+- Buttons are used to navigate between different visualization lessons.
+- Pressing **Ctrl + Enter** on a button opens the corresponding lesson page.
+- A **Home** button is available on each page to return to the main page using **Ctrl + Click** or **Ctrl + Enter**.
+
+The report contains the following lessons:
+
+1. **Column & Bar Charts** - Understanding the differences between column and bar charts.
+2. **Line & Area Charts** - Visualizing trends over time.
+3. **Common Charts** - Pie Charts, Donut Charts, Tree Maps, and other frequently used visuals.
+4. **Map Charts** - Exploring the three map visualization options available in Power BI.
+5. **Uncommon Charts** - Less commonly used visualizations and their use cases.
+6. **Tables & Matrix** - Creating and formatting tabular reports.
+7. **Cards** - Displaying key metrics and KPIs.
+8. **Slicers** - Adding interactive filters for report users.
+9. **Buttons & Bookmarks** - Creating navigation and interactive report experiences.
+
+---
+
+## Column vs Bar Chart
+
+### Business Question
+
+To understand the difference between a Column Chart and a Bar Chart, the following question was used:
+
+> What is the highest paying job in data?
+
+The dataset contains 10 distinct job titles, but this exercise focuses on data-related positions such as:
+
+- Data Analyst
+- Senior Data Analyst
+- Data Scientist
+- Senior Data Scientist
+- Data Engineer
+- Senior Data Engineer
+
+---
+
+### Step 1: Create a New Report
+
+1. Open **Power BI Desktop**.
+2. Create a **Blank Report**.
+
+---
+
+### Step 2: Import the Dataset
+
+1. Go to **Home → Get Data**.
+2. Select **Text/CSV**.
+3. Browse to the dataset location.
+4. Select **job_postings_flat.csv**.
+5. Click **Open**.
+
+---
+
+### Step 3: Load the Data
+
+1. Review the dataset in the **Navigator** window.
+2. Ensure everything looks correct.
+3. Click **Load**.
+
+---
+
+### Step 4: Review the Data
+
+1. Select **job_postings_flat** from the Data Pane.
+2. Open **Table View** from the Views Pane.
+3. Check the imported data.
+4. Format salary columns as:
+   - Currency
+   - 2 decimal places
+5. Verify that all values appear correctly.
+
+---
+
+### Step 5: Create a Stacked Bar Chart
+
+1. Return to **Report View**.
+2. Add a **Stacked Bar Chart** visual.
+3. Drag **Job Title** to the **Y-axis**.
+4. Drag **Median Salary** to the **X-axis**.
+5. Power BI automatically applies the **Sum** aggregation.
+6. Change the aggregation from **Sum** to **Median**.
+
+#### Why It Is a Bar Chart
+
+- Data is displayed horizontally.
+- Categories appear on the Y-axis.
+- Values appear on the X-axis.
+
+---
+
+### Step 6: Format the Visual
+
+#### Title Settings
+
+- Title: **What is the highest paying job in data?**
+- Font Size: **20.5**
+- Alignment: **Centre**
+
+#### Axis Settings
+
+**Y-axis**
+- No title required because the job titles are self-explanatory.
+
+**X-axis**
+- Title: **Median Yearly Salary ($USD)**
+
+Formatting can be applied through:
+
+**Format Visual → General → Title**
+
+and
+
+**Format Visual → X-axis**
+
+---
+
+### Step 7: Apply Filters
+
+To focus only on data-related roles:
+
+1. Open the **Filters Pane**.
+2. Select the **Job Title** field.
+3. Change **Filter Type** to **Advanced Filtering**.
+4. Configure the filter as:
+
+   - Show items when the value contains **"Data"**
+
+5. Click **Apply Filter**.
+
+---
+
+### Filter Results
+
+After applying the filter, the chart displays:
+
+- Senior Data Scientist
+- Senior Data Engineer
+- Data Engineer
+- Data Scientist
+- Senior Data Analyst
+- Data Analyst
+
+This makes it easier to compare salaries across data-focused roles.
+
+---
+
+## Bar Chart vs Column Chart
+
+| Bar Chart | Column Chart |
+|------------|-------------|
+| Horizontal orientation | Vertical orientation |
+| Categories on Y-axis | Categories on X-axis |
+| Values on X-axis | Values on Y-axis |
+| Better for long category names | Better for quick visual comparisons |
+
+### Key Takeaway
+
+A **Bar Chart** was the better choice for this analysis because job titles are descriptive and easier to read when displayed horizontally.
