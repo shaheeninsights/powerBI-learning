@@ -945,3 +945,216 @@ This makes it easier to compare salaries across data-focused roles.
 ### Key Takeaway
 
 A **Bar Chart** was the better choice for this analysis because job titles are descriptive and easier to read when displayed horizontally.
+
+# Day 5 - Power BI Visualisations (Column, Bar, Line & Area Charts)
+
+## Clustered Column Chart
+
+### Question
+**What is the highest paying job globally considering the same six job titles, but looking at the top four countries for these job titles?**
+
+### Steps Performed
+
+1. Copied an existing visual and pasted it below the first chart.
+2. Updated the chart title to the question above.
+3. Changed the visual type to **Clustered Column Chart**.
+4. Power BI automatically swapped the X-axis and Y-axis values, but the axis titles remained unchanged.
+5. Opened **Focus Mode**.
+6. Added:
+   - **Job Country** to the X-axis.
+   - **Job Title** to the Legend field.
+7. Applied a **Top N Filter**:
+   - Selected **Top N**.
+   - Set it to show the **Top 4 Countries**.
+   - Used **Job Country Count** as the "By Value" field.
+   - Applied the filter.
+8. Removed unnecessary individual visual filters from both visuals.
+
+### Key Learning
+
+Clustered Column Charts are useful for comparing values across categories while also comparing groups through legends.
+
+---
+
+## Stacked Column Chart
+
+### Question
+**What number of jobs mention a degree (for the top 6 jobs)?**
+
+### Steps Performed
+
+1. Copied the first visual instead of creating one from scratch.
+2. Moved it to the top-right section of the report page.
+3. Converted it into a **Stacked Column Chart**.
+4. Added:
+   - **Job Title Count** to the Y-axis.
+   - **Job No Degree Mention** to the Legend field.
+5. Updated the Y-axis title during cleanup.
+
+### Key Learning
+
+Stacked Column Charts help show both total values and how individual segments contribute to those totals.
+
+---
+
+## 100% Stacked Bar Chart
+
+### Question
+**What portion of jobs mention a degree?**
+
+### Steps Performed
+
+1. Copied the previous chart.
+2. Converted it into a **100% Stacked Bar Chart**.
+3. Opened **Focus Mode**.
+4. Updated the chart title:
+   - **Format Visual → General → Title**
+5. Turned off the subtitle.
+6. Updated the X-axis title to **Job Count**.
+7. Moved the legend to the top-left.
+8. Renamed the report page to **Column & Bar**.
+
+### Key Learning
+
+100% Stacked Charts focus on proportions and percentages rather than actual counts.
+
+---
+
+# Line & Area Charts
+
+## Question
+
+**What is the trend of jobs in 2024?**
+
+### Steps Performed
+
+1. Created a new report page.
+2. Renamed it to **Line & Area**.
+3. Inserted a **Line Chart**.
+4. Added:
+   - **Job Posted Date** to the X-axis.
+   - **Job Title Short** to the Y-axis as Count.
+5. Initially, only one point appeared because all records belonged to 2024.
+6. Used the Date Hierarchy and kept only the **Month** level.
+7. Updated the chart title to:
+
+   > What is trend of jobs in 2024?
+
+8. Turned off the subtitle.
+9. Removed the X-axis title because the timeline was self-explanatory.
+10. Updated the Y-axis title to **Job Count**.
+
+### Analytics & Drill Down Exploration
+
+1. Opened the **Analytics Pane**.
+2. Attempted to add a Trend Line but the option was unavailable.
+3. Added back all levels of the Date Hierarchy.
+4. Drill controls became available:
+
+   - ⬇ Drill Down
+   - ⬆ Drill Up
+
+5. Returned to Analytics.
+6. Enabled the **Trend Line**.
+7. Changed the Trend Line colour to light blue.
+8. Explored Drill Down functionality across different hierarchy levels.
+
+### Key Learning
+
+Trend Lines often require continuous date fields or complete date hierarchies. Drill Down enables deeper analysis within a visual.
+
+---
+
+# Area Charts
+
+## Stacked Area Chart
+
+### Question
+
+**What is the trend of data jobs in 2024?**
+
+### Steps Performed
+
+1. Copied the previous Line Chart.
+2. Converted it into a **Stacked Area Chart**.
+3. Updated the title.
+4. Added **Job Title Short** to the Legend.
+5. Renamed the field display name to **Job Title**.
+6. Enabled the **Zoom Slider** for deeper exploration.
+
+### Key Learning
+
+Stacked Area Charts display trends over time while also highlighting category contributions.
+
+---
+
+## 100% Stacked Area Chart
+
+### Question
+
+**What is the proportion of data jobs in 2024?**
+
+### Steps Performed
+
+1. Copied the Stacked Area Chart.
+2. Placed it in the bottom-right quadrant.
+3. Updated the title.
+4. Converted it to a **100% Stacked Area Chart**.
+
+### Key Learning
+
+100% Stacked Area Charts emphasise category share rather than actual values.
+
+---
+
+# Line & Column Chart
+
+## Question
+
+**Salary vs Hourly Pay of Data Jobs**
+
+### Steps Performed
+
+1. Copied a previous visual.
+2. Updated the title.
+3. Updated the Y-axis title.
+4. Added:
+   - **Salary Year Average**
+   - **Salary Hour Average**
+5. Changed aggregation from **Sum** to **Median** where appropriate.
+
+### Key Learning
+
+Line & Column Charts allow two related measures to be compared within a single visual.
+
+---
+
+# Day 5 Summary
+
+## Charts Covered
+
+- Clustered Column Chart
+- Stacked Column Chart
+- 100% Stacked Bar Chart
+- Line Chart
+- Stacked Area Chart
+- 100% Stacked Area Chart
+- Line & Column Chart
+
+## New Concepts Learned
+
+- Top N Filters
+- Focus Mode
+- Advanced Filters
+- Legends
+- Date Hierarchies
+- Drill Down
+- Drill Up
+- Analytics Pane
+- Trend Lines
+- Zoom Slider
+- Median Aggregation
+
+## Key Takeaway
+
+Day 5 focused on learning how different visualisations answer different business questions. I explored comparison charts, proportion charts, trend analysis charts, and combination charts while gaining hands-on experience with Drill Down, Trend Lines, the Analytics Pane, and Top N Filtering in Power BI.
