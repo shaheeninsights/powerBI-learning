@@ -1158,3 +1158,157 @@ Line & Column Charts allow two related measures to be compared within a single v
 ## Key Takeaway
 
 Day 5 focused on learning how different visualisations answer different business questions. I explored comparison charts, proportion charts, trend analysis charts, and combination charts while gaining hands-on experience with Drill Down, Trend Lines, the Analytics Pane, and Top N Filtering in Power BI.
+
+# Day 6: Common Charts in Power BI
+
+Today focused on some of the most commonly used visualisations in Power BI: **Pie Charts, Donut Charts, Treemaps, and Scatter Plots**. Each chart serves a different purpose and helps answer specific business questions using data visualisation.
+
+---
+
+# 🥧 Pie Chart
+
+## Business Question
+**What portion of job postings do not mention a degree requirement?**
+
+### Purpose
+A Pie Chart is useful when you want to visualise how a whole is divided into different categories. It works best when there are only a few categories and the goal is to compare proportions.
+
+### Steps
+
+1. Added a new report page and renamed it **Common Charts**.
+2. Inserted a **Pie Chart** visual.
+3. Entered **Focus Mode** for easier editing.
+4. Dragged **job_no_degree_mention** into the **Legend** field.
+5. Initially, no values appeared because the field also needed to be placed in **Values**.
+6. Added **job_no_degree_mention** to **Values**.
+7. Updated the chart title:
+   - **Format Visual → General → Title**
+8. Configured detail labels:
+   - **Format Visual → Detail Labels**
+   - **Label Contents → Category, Percentage of Total**
+   - Set **Decimal Places = 0**
+9. Turned **Legend Off** to reduce unnecessary clutter.
+
+### Key Learning
+
+- Pie charts are ideal for displaying parts of a whole.
+- Keep the number of categories small to maintain readability.
+- Displaying percentages directly on slices often removes the need for a legend.
+
+### Best Practice
+
+Avoid using pie charts when many categories exist, as differences become difficult to compare accurately. For datasets with multiple categories, a bar chart or treemap is often more effective.
+
+---
+
+# 🍩 Donut Chart
+
+## Business Question
+**What portion of job postings are Work From Home (WFH)?**
+
+### Purpose
+
+A Donut Chart is essentially a Pie Chart with a hollow centre. It offers similar insights while providing additional space for labels or key metrics.
+
+### Steps
+
+1. Copied the Pie Chart and pasted it in the top-right section of the report.
+2. Changed the visual type from **Pie Chart** to **Donut Chart**.
+3. Replaced the previous field with:
+   - **job_work_from_home** in **Legend**
+4. Added **job_work_from_home** to **Values**.
+5. Removed the previous **job_no_degree_mention** field.
+6. Turned off the centre label:
+   - **Format Visual → Central Value → Off**
+7. Updated the title to reflect the business question.
+8. Modified the legend labels in **Build Visual** for improved readability.
+
+### Key Learning
+
+- Donut charts provide the same proportional comparison as pie charts while often appearing cleaner.
+- They can be useful when comparing simple Yes/No style distributions.
+
+---
+
+# 🌳 Treemap
+
+## Business Question
+**What are the different types of data jobs based on schedule type?**
+
+Examples:
+- Full Time
+- Part Time
+- Temporary
+- Volunteer
+- Contract
+
+### Purpose
+
+Treemaps display hierarchical or categorical data using rectangles, where the size of each rectangle represents its value.
+
+### Steps
+
+1. Added a **Treemap** visual.
+2. Added **job_schedule_type** to both **Category** and **Values**.
+3. Updated the title.
+4. Applied filters where required.
+5. Applied gradient conditional formatting:
+   - Minimum Value = Light Colour
+   - Maximum Value = Dark Colour
+6. Updated tooltips.
+7. Renamed values to **Job Count**.
+8. Displayed values as **Percentage of Grand Total**.
+
+### Best Practice
+
+Use darker colours for larger values and lighter colours for smaller values to create a clear visual hierarchy.
+
+---
+
+# 📊 Scatter Plot
+
+## Business Question
+**What is the relationship between Hourly Salary and Yearly Salary for Data Jobs?**
+
+### Purpose
+
+Scatter plots reveal relationships between two numerical variables and help identify trends, clusters, and outliers.
+
+### Steps
+
+1. Inserted a **Scatter Chart**.
+2. Added:
+   - **Yearly Salary** to X-axis
+   - **Hourly Salary** to Y-axis
+3. Set both aggregations to **Median**.
+4. Added **job_title_short** to the Legend.
+5. Updated the chart title.
+6. Formatted markers:
+   - Transparency = 10%
+   - Border = On
+   - Border Colour = Dark Blue
+   - Border Width = 2 px
+7. Turned off the legend.
+8. Added a trend line from the Analytics pane.
+
+### Why Use Median?
+
+Median reduces the influence of salary outliers and provides a more representative measure of pay across job titles.
+
+---
+
+# Key Takeaways from Day 6
+
+✅ Pie Charts show proportions of a whole.
+
+✅ Donut Charts provide similar insights with a cleaner layout.
+
+✅ Treemaps efficiently visualise category composition and relative importance.
+
+✅ Scatter Plots reveal relationships between two numerical measures.
+
+✅ Conditional formatting helps direct user attention.
+
+✅ Median is often more reliable than the average when analysing salary data.
+
+✅ Effective dashboards guide user focus towards the most important insights.
