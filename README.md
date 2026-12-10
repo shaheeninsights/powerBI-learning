@@ -1312,3 +1312,155 @@ Median reduces the influence of salary outliers and provides a more representati
 ✅ Median is often more reliable than the average when analysing salary data.
 
 ✅ Effective dashboards guide user focus towards the most important insights.
+
+# Day 7 - Edit Interactions And Map Charts
+
+## Edit Interactions
+
+**Edit Interactions** is a Power BI feature used to control how one visual interacts with other visuals on a report page.
+
+### Key Concept: Cross Filtering
+
+When a visual is selected and **Edit Interactions** is enabled, different interaction icons appear on the other visuals on the page. These icons allow you to control how the selected visual affects other visuals.
+
+### Example
+
+- Selected the **Treemap** visual.
+- For the **Pie Chart** and **Donut Chart**, changed the interaction to **Filter**.
+- This allows the selected Treemap category to filter the other visuals rather than simply highlight them.
+
+### Why Use Edit Interactions?
+
+- Improves report readability.
+- Gives better control over visual relationships.
+- Allows choosing the most meaningful interaction between visuals.
+- Helps reduce confusion when multiple charts are placed on the same report page.
+
+---
+
+# Visualisations - Map Charts
+
+Power BI provides three built-in map visualisations:
+
+1. **Map**
+2. **Filled Map**
+3. **ArcGIS Maps for Power BI**
+
+---
+
+## Enabling Map Visuals
+
+### Steps
+
+1. Created a new report page named **Map Charts**.
+2. Navigated to:
+
+   ```
+   File → Options and Settings → Options → Global → Security
+   ```
+
+3. Confirmed that map and custom visual features were enabled.
+
+---
+
+# Map Chart
+
+### Business Question
+
+**Which countries do not mention degrees in their job postings?**
+
+### Steps
+
+1. Selected the **Map** visual from **Build Visual**.
+2. Opened the visual in **Focus Mode**.
+3. Added **Job Country** to the **Location** field.
+4. Added **Count of Job Title Short** to **Bubble Size**.
+5. Ensured country and job count fields were mapped correctly.
+6. Added **Job No Degree Mention** to the **Legend** field.
+7. Renamed the legend category to **No Degree Mentioned**.
+8. Updated the chart title:
+
+   ```
+   Format Visual → General → Title
+   ```
+
+9. Enhanced the tooltip by adding **Median Salary**.
+
+### Key Learning
+
+- Bubble size represents the number of job postings.
+- Legend helps distinguish postings that do not mention degree requirements.
+- Tooltips provide additional context without cluttering the visual.
+
+---
+
+# Filled Map
+
+### Business Question
+
+**Where are job postings located globally?**
+
+### Steps
+
+1. Copied the existing Map chart and pasted it.
+2. Changed the visual type to **Filled Map**.
+3. Added **Country** to the **Legend** field.
+4. Viewed the visual in **Focus Mode**.
+5. Updated the chart title:
+
+   ```
+   Format Visual → General → Title
+   ```
+
+### Key Learning
+
+- Filled Maps colour entire geographic regions rather than displaying bubbles.
+- Useful for identifying geographical concentration and distribution patterns.
+
+---
+
+# ArcGIS Maps for Power BI
+
+### Steps
+
+1. Inserted the **ArcGIS Maps for Power BI** visual.
+2. When prompted for sign-in, selected **Continue as Guest**.
+3. Added **Job Country** to the **Location** field and renamed it to **Country**.
+4. Added **Salary Year Avg** to the **Size** field.
+5. Added:
+   - **Salary Year Avg** to **Colour**
+   - **Job Country** to **Tooltip**
+6. Modified the colour gradient:
+   
+   ```
+   Layers → Style Options → Colour Map Blues → Blue 3
+   ```
+
+7. Updated the chart title.
+
+### Key Learning
+
+- ArcGIS provides more advanced mapping capabilities than standard Map visuals.
+- Visual size can represent salary values.
+- Colour gradients help identify salary trends across countries.
+- Tooltips provide additional details for deeper analysis.
+
+---
+
+## Day 7 Summary
+
+### Concepts Covered
+
+- Edit Interactions
+- Cross Filtering
+- Map Visuals in Power BI
+- Enabling Map Features
+- Map Chart Visual
+- Filled Map Visual
+- ArcGIS Maps for Power BI
+- Tooltips and Formatting
+- Colour Gradients in ArcGIS
+
+### Key Takeaway
+
+Understanding **Edit Interactions** helps create cleaner and more meaningful report experiences. Power BI's **Map**, **Filled Map**, and **ArcGIS** visuals each serve different geographical analysis needs, allowing data to be represented effectively based on the business question being answered.
