@@ -1464,3 +1464,113 @@ Power BI provides three built-in map visualisations:
 ### Key Takeaway
 
 Understanding **Edit Interactions** helps create cleaner and more meaningful report experiences. Power BI's **Map**, **Filled Map**, and **ArcGIS** visuals each serve different geographical analysis needs, allowing data to be represented effectively based on the business question being answered.
+
+# Day 8 – Uncommon Charts in Power BI
+
+## Overview
+
+Today I explored **Uncommon Charts** in Power BI, focusing on three main visualisations:
+
+- Ribbon Chart
+- Waterfall Chart
+- Funnel Chart
+
+I also looked at some additional visualisation options available in Power BI:
+
+### AI Visuals
+- Q&A
+- Key Influencers
+- Decomposition Tree
+- Smart Narrative
+
+### Power Platform & Advanced Visuals
+- Paginated Reports
+- Power Apps
+- Power Automate
+- Python Visuals
+- R Visuals
+
+These visuals can provide deeper insights and support more advanced reporting and analysis scenarios.
+
+---
+
+## Ribbon Charts
+
+### Purpose
+
+Ribbon Charts are used to show how values change over time while also highlighting changes in ranking between categories. They are particularly useful for identifying trends and comparing performance across multiple groups over a time series.
+
+### Steps Completed
+
+1. Created a new report page and named it **Uncommon Charts**.
+2. Inserted a **Ribbon Chart** into the first quadrant of the report page.
+3. Added **Job Posted Date** to the X-axis and displayed the data by **Quarter**.
+4. Added **Median Yearly Salary** as the value.
+5. Added **Job Title** to the **Legend** field to compare salaries across different roles.
+6. Enabled the chart's line display to improve readability and make salary trends easier to follow over time.
+
+### What I Learned
+
+Ribbon Charts help visualise both value changes and ranking changes simultaneously. They are useful when analysing how different categories move up or down in performance over a period of time.
+
+---
+
+## Waterfall Charts
+
+### Why and When to Use Them
+
+A Waterfall Chart displays how individual increases and decreases contribute to a final total value. The visual resembles a waterfall because each step builds upon the previous one.
+
+This chart type is commonly used in financial reporting to show how different factors contribute positively or negatively to a final result, such as revenue, profit, costs, or salary components.
+
+For this exercise, the chart was used to show a breakdown of a Data Analyst salary.
+
+### Steps Completed
+
+1. Inserted a **Waterfall Chart**.
+2. Added **Compensation Components (Comp)** to the **Category** field.
+3. Added **Amount** to the **Y-axis** field.
+4. Activated **Focus Mode** for a clearer view of the visual.
+5. Updated the colour formatting to improve readability:
+   - Increased visibility of the **Light Blue** colour for positive values.
+   - Changed decreases to **Dark Grey**.
+   - Set the **Total** value colour to **Dark Blue**.
+
+### What I Learned
+
+Waterfall Charts clearly show how different elements contribute to a final value. They are widely used in finance and business reporting because they make it easy to understand gains, losses, and overall totals.
+
+---
+
+## Funnel Charts
+
+### Purpose
+
+Funnel Charts are used to visualise stages within a process and show how values decrease as they move through each stage. They are commonly used to track sales pipelines, recruitment processes, and application workflows.
+
+For this exercise, the chart was used to analyse **Job Applications per Stage**.
+
+### Steps Completed
+
+1. Inserted a **Funnel Chart** and viewed it in **Focus Mode**.
+2. Entered the required data.
+3. Added **Stage** to the **Category** field.
+4. Added **Applicants** to the **Values** field.
+5. Improved readability by changing the value formatting:
+   - Opened **Format Visual**.
+   - Set **Decimal Places** to **1**.
+
+### What I Learned
+
+Funnel Charts make it easy to identify where the largest drop-offs occur within a process. They are particularly useful for monitoring recruitment pipelines, customer journeys, and sales conversions.
+
+---
+
+## Key Takeaways
+
+- Learned how to create and configure Ribbon, Waterfall, and Funnel Charts.
+- Explored several AI-powered visuals available in Power BI.
+- Learned how Ribbon Charts display changes in ranking over time.
+- Understood how Waterfall Charts explain the positive and negative contributions that make up a final total.
+- Used Funnel Charts to analyse progression through different stages of a process.
+- Practised formatting visuals to improve report readability and presentation quality.
