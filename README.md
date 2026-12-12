@@ -1574,3 +1574,296 @@ Funnel Charts make it easy to identify where the largest drop-offs occur within 
 - Understood how Waterfall Charts explain the positive and negative contributions that make up a final total.
 - Used Funnel Charts to analyse progression through different stages of a process.
 - Practised formatting visuals to improve report readability and presentation quality.
+
+# Day 9 - Tables, Quick Measures, Matrix, Conditional Formatting and Sparklines
+
+## Tables
+
+Today I learned how to create and customise **Table visuals** in Power BI to display detailed row-level information from a dataset.
+
+### Creating a Table Visual
+
+1. Created a new blank page and renamed it **Tables**.
+2. Added a **Table** visual from **Build Visual**.
+3. Added the following fields as columns:
+   - `job_title_short`
+   - `job_title`
+   - `company_name`
+   - `salary_year_avg`
+   - `job_schedule_type`
+
+### Understanding Aggregation
+
+When I added `salary_year_avg` to the table, Power BI automatically applied **Sum** aggregation.
+
+#### What does "Sum" mean?
+
+Power BI treats numeric columns as values that can be mathematically aggregated. When **Sum** is selected, Power BI adds together all values in that column.
+
+For example:
+
+| Salary |
+|----------|
+| £50,000 |
+| £60,000 |
+| £70,000 |
+
+Using **Sum** would produce:
+
+**£180,000**
+
+This is useful when analysing figures such as:
+
+- Total sales
+- Total revenue
+- Total profit
+- Total quantity sold
+
+However, for salary analysis, summing salaries often creates unrealistic totals because salaries are individual values rather than figures that should be added together.
+
+Other common aggregation methods include:
+
+- **Average** - Calculates the mean value.
+- **Median** - Finds the middle value after sorting.
+- **Minimum** - Shows the lowest value.
+- **Maximum** - Shows the highest value.
+- **Don't Summarise** - Displays the original value without performing any calculation.
+
+For salary data, **Median** is often preferred because it is less affected by extremely high or low salaries and gives a better representation of a typical salary.
+
+### Applying Filters
+
+Applied a filter to `salary_year_avg`:
+
+- Selected **salary_year_avg**
+- Changed filter condition to:
+  - **Show items when value is not blank**
+
+This removed records where salary information was missing and improved data quality within the visual.
+
+---
+
+# Quick Measures
+
+Today I also explored **Quick Measures**, which allow Power BI to automatically generate DAX calculations.
+
+### What are Quick Measures?
+
+Quick Measures provide a guided interface for creating calculations without manually writing DAX from scratch. Power BI generates the underlying DAX formula based on the options selected.
+
+### Creating a Salary Star Rating Measure
+
+1. Selected **Modeling → Quick Measure**.
+2. Chose:
+   - **Text**
+   - **Star Rating**
+3. Selected:
+   - Base Value: `salary_year_avg`
+   - Aggregation: **Median**
+4. Set star rating thresholds:
+   - Lowest salary rating: **75,000**
+   - Highest salary rating: **150,000**
+   - Number of stars: **5**
+5. Power BI generated the DAX calculation automatically.
+6. Updated:
+   - Measure Name: `Salary Star Rating`
+   - Home Table: `job_postings_fact`
+7. The new measure appeared in the Fields pane with a **calculator icon**, indicating that it is a measure.
+
+### Why use Median for the Star Rating?
+
+Using the **Median salary** provides a more reliable comparison because extremely high salaries do not distort the rating calculation as much as they would when using an Average.
+
+The result was a visual salary rating system where jobs receive between **1 and 5 stars** depending on their median salary range.
+
+---
+
+# Matrix Visual
+
+Today I learned how to use the **Matrix** visual, which is similar to a Pivot Table in Excel.
+
+### Creating the Matrix
+
+1. Added a **Matrix** visual below the table.
+2. Added:
+   - `job_title_short` to **Rows**
+   - `job_country` to **Columns**
+
+### Counting Jobs
+
+1. Added `job_title_short` to **Values**.
+2. Changed aggregation from **First** to **Count**.
+
+#### Why Count?
+
+The **Count** aggregation counts how many records exist for each category.
+
+For example:
+
+| Job Title |
+|------------|
+| Data Analyst |
+| Data Analyst |
+| Data Scientist |
+
+Power BI would display:
+
+- Data Analyst = 2
+- Data Scientist = 1
+
+This helps measure job demand across categories.
+
+### Simplifying the Matrix
+
+The matrix contained too much information, so I removed:
+
+- `job_country`
+
+This made the visual easier to read.
+
+### Adding Salary Metrics
+
+Added:
+
+- `salary_year_avg`
+- `salary_hour_avg`
+
+Changed both aggregations to:
+
+- **Median**
+
+This enabled salary comparisons across different job roles.
+
+### Creating Hierarchies
+
+To introduce drill-down functionality:
+
+1. Added **Quarter** from the `job_posted_date` hierarchy under the Rows section.
+2. Created a hierarchy where data could be explored at multiple levels.
+
+This allows users to expand and collapse categories to see more detailed information.
+
+### Formatting the Matrix
+
+Used **Format Visual** to improve readability:
+
+- Display units set to thousands (**K**)
+- Reduced unnecessary decimal places
+- Improved the appearance of salary values
+
+This made large salary figures easier to read and compare.
+
+---
+
+# Conditional Formatting
+
+Conditional formatting allows visual cues to be applied based on values, helping important patterns stand out immediately.
+
+## Matrix Conditional Formatting
+
+### Job Count Background Colour
+
+1. Selected the Job Count field.
+2. Opened:
+   - Down Arrow → Conditional Formatting → Background Colour
+3. Chose:
+   - Format Style: **Gradient**
+   - Lowest Value: Light Blue
+   - Highest Value: Dark Blue
+
+#### Result
+
+Jobs with higher counts appeared darker, making high-demand positions easier to identify.
+
+### Salary Data Bars
+
+Applied conditional formatting to yearly salary values:
+
+1. Conditional Formatting → Data Bars
+2. Selected:
+   - Format Style: Data Bar
+   - Positive Bar: Light Blue
+   - Negative Bar: Red
+   - Axis: Black
+
+#### Result
+
+Power BI displayed salary values alongside proportional bars, making comparisons much quicker than reading numbers alone.
+
+### Hourly Salary Data Bars
+
+Applied the same formatting approach to hourly salary values to create consistent visual comparisons.
+
+---
+
+## Table Conditional Formatting
+
+### Salary Data Bars
+
+Using Focus Mode:
+
+1. Selected Yearly Salary.
+2. Applied:
+   - Conditional Formatting → Data Bars
+3. Configured:
+   - Positive Bar: Light Blue
+   - Negative Bar: Lightest Blue
+
+This created a visual representation of salary size while still displaying the underlying value.
+
+### Job Type Icons
+
+Applied icon-based conditional formatting to `job_schedule_type`.
+
+1. Opened:
+   - Conditional Formatting → Icons
+2. Selected:
+   - Format: Rules
+
+Configured rules such as:
+
+- Full Time = Green Icon
+- Part Time = Yellow Icon
+- Contractor = Green Icon
+
+#### Benefit
+
+Icons provide an immediate visual indication of job schedule type without requiring users to read every value.
+
+---
+
+# Sparklines
+
+Today I learned how to add **Sparklines** to a Matrix visual.
+
+### Creating a Sparkline
+
+Using Matrix Focus Mode:
+
+1. Selected **Add Sparkline**.
+2. Configured:
+   - Y-Axis: `job_title_short`
+   - Summarisation: **Count**
+3. Added the sparkline to the matrix.
+4. Opened **Edit Sparkline**.
+5. Changed the X-Axis to:
+   - Month from the `job_posted_date` hierarchy.
+6. Renamed the generated field to:
+   - **Job Trends**
+
+### What are Sparklines?
+
+Sparklines are miniature charts that appear inside a table or matrix cell.
+
+They help show trends over time while using very little space.
+
+### Benefits of Sparklines
+
+- Display trends directly within a table or matrix.
+- Reduce the need for separate charts.
+- Make it easier to identify growth or decline patterns.
+- Improve dashboard readability and analytical insight.
+
+### Key Learning
+
+Today I learned how Power BI tables and matrices can be enhanced through aggregations, quick measures, conditional formatting, and sparklines. I also learned how Quick Measures generate DAX automatically, how Median provides better salary analysis than Sum for salary datasets, and how visual enhancements can make large datasets easier to interpret and analyse.
