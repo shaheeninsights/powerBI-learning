@@ -1867,3 +1867,190 @@ They help show trends over time while using very little space.
 ### Key Learning
 
 Today I learned how Power BI tables and matrices can be enhanced through aggregations, quick measures, conditional formatting, and sparklines. I also learned how Quick Measures generate DAX automatically, how Median provides better salary analysis than Sum for salary datasets, and how visual enhancements can make large datasets easier to interpret and analyse.
+
+# Day 10 – Cards in Power BI
+
+## Cards
+
+Cards are one of the most important visualisations in Power BI because they display key metrics and summary information at a glance. They help users quickly understand the most important data points without needing to analyse detailed tables or charts.
+
+Cards are typically placed at the top of a report or dashboard because they highlight the key information that users need to see first.
+
+Power BI provides several card-style visuals, including:
+
+1. Card
+2. Multi-Row Card
+3. KPI Card
+4. Gauge Card
+5. New Card (Enhanced Card)
+
+These visuals are commonly used to display KPIs (Key Performance Indicators), totals, averages, percentages, targets, and other important business metrics.
+
+---
+
+## Building Cards
+
+### Steps Completed
+
+1. Created a new report page and named it **Cards**.
+2. Added a **Card** visual from the Visualisations pane.
+3. Dragged **salary_year_avg** into the Fields section.
+4. Changed the aggregation from **Sum** to **Median**.
+5. Updated the card title/caption to:
+
+   **Median Yearly Salary ($USD)**
+
+6. Applied formatting through:
+
+   **Format Visual → Callout Value**
+
+   - Adjusted the font size
+   - Changed text formatting
+   - Updated alignment settings
+
+7. Formatted the label and value separately to improve readability.
+
+---
+
+### Using Categories in a Card
+
+A card can also display category information alongside a value.
+
+For example:
+
+- **Value:** Median Yearly Salary
+- **Category:** Job Title
+
+Adding a category provides additional context to the displayed metric, helping users understand what the number represents.
+
+---
+
+## Gauge Card
+
+A Gauge Card is used to measure progress towards a goal or target. It provides a visual indication of how close a value is to a desired result.
+
+### Steps Completed
+
+1. Inserted a **Gauge Card** in the top-right corner of the report page.
+2. Added **salary_year_avg** as the Value field.
+3. Power BI automatically generated a gauge with a default scale.
+
+Initially:
+
+- Minimum value was automatically set.
+- The gauge positioned the indicator around the middle of the visual based on the data range.
+
+4. Additional fields can be configured:
+
+   - **Minimum Value**
+   - **Maximum Value**
+   - **Target Value**
+
+5. Dragged salary values into the Minimum and Maximum fields to define the range.
+6. Used the **Average Salary** as the Target Value.
+
+---
+
+### Why Use a Gauge?
+
+Gauge visuals are useful when comparing current performance against a target.
+
+Examples include:
+
+- Sales achieved versus sales target
+- Budget spent versus allocated budget
+- Current salary versus average market salary
+
+A gauge allows users to instantly understand whether a metric is below, meeting, or exceeding expectations.
+
+---
+
+## KPI Card
+
+A KPI (Key Performance Indicator) Card is designed to show a key metric together with its performance trend over time.
+
+### What is a Callout?
+
+The **Callout Value** is the large, prominent number displayed on a KPI or Card visual.
+
+Its purpose is to draw the user's attention to the most important metric being reported.
+
+For example:
+
+- £55,000 Median Salary
+- £1.2M Total Sales
+- 85% Customer Satisfaction
+
+The callout value is the primary figure users should notice immediately when viewing the report.
+
+---
+
+### Steps Completed
+
+1. Copied the original Card visual.
+2. Pasted it underneath the Gauge Card.
+3. Changed the visual type from **Card** to **KPI**.
+4. Kept **Median Yearly Salary** as the Value field.
+5. Added **job_posted_date** to the Trend Axis.
+6. Changed the Trend Axis to display data by month.
+7. Opened the visual in **Focus Mode** to view it in greater detail.
+
+---
+
+### Understanding the KPI Visual
+
+The KPI visual displays:
+
+- A large callout value showing the current metric.
+- A trend line in the background showing how the metric changes over time.
+
+In this example:
+
+- The callout displays the **Median Yearly Salary**.
+- The trend line shows how median salaries vary across different months based on the job posting date.
+
+This combination allows users to see both the current value and its historical trend in a single visual.
+
+---
+
+### What is a Target Value?
+
+A **Target Value** represents the goal or benchmark that the current metric should achieve.
+
+Examples:
+
+| Metric | Current Value | Target Value |
+|----------|----------|----------|
+| Sales Revenue | £95,000 | £100,000 |
+| Customer Satisfaction | 88% | 90% |
+| Average Salary | £65,000 | £70,000 |
+
+The KPI visual compares the current value against the target and indicates whether performance is:
+
+- Above target
+- Meeting target
+- Below target
+
+---
+
+### Target Value in This Exercise
+
+The dataset did not contain a dedicated target value.
+
+To understand how KPI targets work, I used **Median Yearly Salary** as the Target Value.
+
+Although this is not a real business target, it demonstrates how KPI visuals compare actual performance against a benchmark and how target indicators appear within the visual.
+
+---
+
+## Key Learning Points
+
+- Cards are used to display important summary metrics that users should notice immediately.
+- Card visuals are commonly positioned at the top of dashboards and reports.
+- Aggregations such as Sum, Average, and Median can be used depending on the analysis requirement.
+- Categories can be added to provide additional context to a card.
+- Gauge Cards help compare current values against targets and show progress visually.
+- KPI Cards combine a callout value with a trend line to display both current performance and historical trends.
+- A callout value is the main figure highlighted within a card visual.
+- Target values provide benchmarks that allow users to evaluate performance quickly.
+- Focus Mode can be used to analyse visuals in greater detail.
