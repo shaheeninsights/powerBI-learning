@@ -2054,3 +2054,247 @@ Although this is not a real business target, it demonstrates how KPI visuals com
 - A callout value is the main figure highlighted within a card visual.
 - Target values provide benchmarks that allow users to evaluate performance quickly.
 - Focus Mode can be used to analyse visuals in greater detail.
+
+# Day 11 – Slicers in Power BI
+
+## Overview
+
+Today I learned about **Slicers**, one of the most useful interactive features in Power BI. Slicers allow report users to filter data visually, making it easier to explore information, focus on specific categories, and uncover deeper insights without modifying the underlying report.
+
+Slicers enhance user experience by providing a simple way to interact with report data and dynamically update visuals based on selections.
+
+---
+
+# Major Types of Slicers
+
+Power BI provides three primary styles of slicers:
+
+### 1. Vertical List
+- Displays values in a traditional list format.
+- Suitable when there are many options available.
+- Users can select one or multiple values based on slicer settings.
+
+### 2. Tile
+- Displays values as clickable buttons or tiles.
+- Creates a more visually appealing and user-friendly experience.
+- Useful for categorical data with a smaller number of options.
+
+### 3. Dropdown
+- Displays values in a dropdown menu.
+- Saves report space while still allowing filtering functionality.
+- Ideal when reports contain numerous slicers or limited canvas space.
+
+---
+
+# Creating a Slicer
+
+To explore slicers, I created a dedicated report page called **Slicers**.
+
+### Steps Completed
+
+1. Created a new report page and named it **Slicers**.
+2. Inserted a slicer visual onto the report canvas.
+3. Entered Focus Mode to examine the slicer more closely.
+4. Added the **job_title_short** field to the slicer.
+
+By default, the slicer allowed a single selection at a time, enabling users to filter report visuals based on one job title.
+
+---
+
+# Exploring Slicer Settings
+
+Under **Format Visual → Slicer Settings**, I explored the available slicer styles:
+
+- Vertical List
+- Tile
+- Dropdown
+
+To test the interaction with report visuals, I copied an existing report page containing column and bar charts and used the slicer to filter the displayed data.
+
+### Additional Features Explored
+
+#### Clear Selections
+- Allows users to quickly remove current selections.
+- Resets the slicer filter.
+
+#### Search Option
+- Helps users find values quickly within long lists.
+- Particularly useful when working with large datasets.
+
+#### Multi-Select Functionality
+
+Under:
+
+**Format Visual → Selection**
+
+I explored:
+
+- Select Multiple With CTRL
+- Show "Select All"
+
+These settings allow users greater flexibility when applying filters.
+
+---
+
+# Tile Slicer
+
+I changed the slicer style from a Vertical List to a **Tile**.
+
+### Observations
+
+- Functionality remained the same.
+- Filtering behaviour was unchanged.
+- The interface became more visually engaging.
+- Multiple categories could still be selected depending on slicer settings.
+
+This style is especially useful for dashboards where user experience and ease of interaction are important.
+
+---
+
+# Numerical and Date Slicers
+
+Power BI also supports slicers for dates and numeric values.
+
+## Date Slicer
+
+### Steps Completed
+
+1. Inserted a new slicer visual.
+2. Added the **job_posted_date** field.
+3. Power BI automatically selected the **Date Picker** slicer style.
+
+Under:
+
+**Format Visual → Visual → Options**
+
+I explored several date filtering methods:
+
+- Between
+- Before
+- After
+- Relative Date
+- Relative Time
+
+### Understanding Date Slicer Types
+
+| Type | Purpose |
+|--------|----------|
+| Between | Filter data within a selected date range |
+| Before | Show records before a specific date |
+| After | Show records after a specific date |
+| Relative Date | Filter using periods such as last 30 days, last month, or this year |
+| Relative Time | Filter using dynamic time ranges based on the current date and time |
+
+Relative date filtering is particularly useful for reports that are refreshed regularly and need to always show recent data.
+
+---
+
+## Numerical Slicer
+
+### Steps Completed
+
+1. Copied and pasted the date slicer.
+2. Replaced the field with **salary_year_avg**.
+3. Changed the slicer type to **Between**.
+
+This created a salary range selector that allows users to define minimum and maximum salary values.
+
+### Benefits
+
+- Helps focus on specific salary bands.
+- Makes trend analysis easier.
+- Allows users to interactively filter high- and low-paying roles.
+
+I also gave meaningful names to each slicer to improve report usability and organisation.
+
+---
+
+# Syncing Slicers
+
+Sometimes the same filter is needed across multiple report pages. Instead of creating separate slicers on every page, Power BI provides a **Sync Slicers** feature.
+
+### Steps Completed
+
+1. Copied the **job_title_short Tile Slicer**.
+2. Pasted it onto the **Column & Bar** report page.
+3. A dialogue box appeared with the options:
+   - Sync
+   - Sync and Link
+   - Don't Sync
+
+For more advanced control, I opened:
+
+**View → Sync Slicers**
+
+This opened the **Sync Slicers Pane**.
+
+### Features of Sync Slicers
+
+- Displays all report pages.
+- Allows slicers to be synchronised across pages.
+- Makes slicers visible or hidden on selected pages.
+- Ensures users maintain the same filter selections while navigating through reports.
+
+### Benefit
+
+Syncing slicers improves consistency across reports and provides a smoother user experience by preventing users from repeatedly selecting the same filters on different pages.
+
+---
+
+# Clear Slicer Button
+
+Although slicers include a built-in **Clear Selections** option, it may not always be obvious to report users.
+
+To improve usability, Power BI provides a dedicated button for clearing all slicers.
+
+### Steps Completed
+
+1. Navigated to:
+
+   **Insert → Elements → Buttons → Clear All Slicers**
+
+2. Added the button to the top of the report page.
+3. Applied some formatting to improve its appearance.
+
+### Testing
+
+The button successfully cleared all active slicer selections.
+
+In Power BI Desktop, the action can be tested using **Ctrl + Click**.
+
+### Benefits
+
+- Easier for users to discover than the default slicer clear option.
+- Improves report navigation.
+- Provides a better overall user experience.
+
+---
+
+# Apply All Slicers Button
+
+I also learned about the **Apply All Slicers** button.
+
+### Purpose
+
+Instead of refreshing report visuals every time a slicer selection changes, Power BI can wait until users finish making their selections and then apply them all at once.
+
+### Benefits
+
+- Reduces unnecessary visual refreshes.
+- Improves report performance.
+- Particularly useful when working with large datasets, complex calculations, or reports containing many visuals.
+
+This feature can provide a smoother experience for users when multiple filters need to be applied simultaneously.
+
+---
+
+# Key Takeaways
+
+- Slicers provide an intuitive way for users to interact with report data.
+- Power BI supports Vertical List, Tile, and Dropdown slicers.
+- Date and numerical slicers allow filtering using ranges and dynamic criteria.
+- Search and multi-select options improve slicer usability.
+- Sync Slicers enables consistent filtering across multiple report pages.
+- Clear All Slicers buttons make reports more user-friendly.
+- Apply All Slicers can improve performance when working with larger datasets.
+- Effective use of slicers turns static reports into interactive analytical dashboards that help users explore data and discover insights more efficiently.
